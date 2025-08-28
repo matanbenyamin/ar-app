@@ -90,4 +90,15 @@
 		window.Orientation.setHeadingOffset(+headOff.value);
 	});
 	altOff.addEventListener('input', () => {
-		altOffVal.textContent = altOf
+		altOffVal.textContent = altOff.value;
+		window.Orientation.setAltitudeOffset(+altOff.value);
+	});
+
+	btn.addEventListener('click', async () => {
+		btn.disabled = true;
+		await startCamera();
+		startGeo();
+		await window.Orientation.start();
+		update();
+	});
+})(); 
