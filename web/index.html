@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+	<title>Polaris AR - Web</title>
+	<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+	<main id="app">
+		<video id="camera" autoplay playsinline></video>
+		<canvas id="ar-canvas"></canvas>
+		<div id="overlay">
+			<div id="banner" class="warn">Align phone toward Polaris</div>
+			<div id="debug">
+				<div>Status: <span id="status">Coarse</span></div>
+				<div>Your Az: <span id="your-az">-</span>°</div>
+				<div>Your Alt: <span id="your-alt">-</span>°</div>
+				<div>Polaris Az: <span id="pol-az">-</span>°</div>
+				<div>Polaris Alt: <span id="pol-alt">-</span>°</div>
+				<div>ΔAz: <span id="daz">-</span>°, ΔAlt: <span id="dalt">-</span>°</div>
+				<div>Lat <span id="lat">-</span>, Lon <span id="lon">-</span></div>
+				<div class="hint">Tip: Move in a figure‑8 to calibrate the compass.</div>
+			</div>
+			<div id="controls">
+				<button id="btn-start">Start</button>
+			</div>
+			<div id="calibration" class="panel">
+				<div>Heading offset: <span id="head-off-val">0</span>°</div>
+				<input id="head-off" type="range" min="-30" max="30" value="0" step="1" />
+				<div>Altitude offset: <span id="alt-off-val">0</span>°</div>
+				<input id="alt-off" type="range" min="-30" max="30" value="0" step="1" />
+			</div>
+		</div>
+	</main>
+	<script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+	<script src=
